@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0-alpha — focused bulk transfer limiter (2026-12-27)
+- Replaces v0.1 broad quota system with one configurable asset payload budget per observed IP, configurable window and cooldown.
+- Adds a separate bounded reserve for plausible ordinary creator uploads during bulk cooldown; stock OAR/IAR creator markers are excluded. Metadata hints are not trusted as identity.
+- Removes inventory protection, asset-count limits, disk/inode monitoring and inventory connector from the module. Existing native inventory services remain untouched.
+- Persists source windows, cooldowns and reserve counters; records only admitted/simulated admitted asset payload attempts.
+- New standalone configuration and state schema, migration/rollback documentation, expanded limiter tests.
+- Test status: pending CI and live ROBUST validation.
+
 ## 0.1.0-alpha (2026-12-27) — initial development
 - Independent .NET 8 ROBUST connectors for asset and inventory HTTP services.
 - Separate RobustProtection.ini, monitor-only default, configurable fixed UTC hourly/daily attempt limits, IP/owner/global counters.

@@ -8,12 +8,10 @@ using OpenSim.Framework;
 using OpenSim.Framework.ServiceAuth;
 using OpenSim.Framework.Servers.HttpServer;
 using OpenSim.Server.Handlers.Asset;
-using OpenSim.Server.Handlers.Inventory;
 using OpenSim.Services.Interfaces;
 
 namespace OpenSim.Robust.Protection;
 
-// Context is established inside the stock authenticated handler, not from caller headers.
 internal static class RequestSource
 {
     private static readonly AsyncLocal<string?> CurrentIp = new();
@@ -42,18 +40,6 @@ internal sealed class ProtectedAssetPostHandler(IAssetService service, IServiceA
     }
 }
 
-internal sealed class ProtectedInventoryPostHandler(IInventoryService service, IServiceAuth auth)
-    : XInventoryConnectorPostHandler(service, auth)
-{
-    protected override byte[] ProcessRequest(string path, Stream request, IOSHttpRequest httpRequest, IOSHttpResponse httpResponse)
-    {
-        using var scope = RequestSource.Enter(httpRequest);
-        return base.ProcessRequest(path, request, httpRequest, httpResponse);
-    }
-}
-
-// DispatchProxy delegates the full native interface, including methods added to it.
-// The backend remains the existing OpenSimulator service.
 public class GuardProxy : DispatchProxy
 {
     private object _backend = null!;
@@ -71,29 +57,17 @@ public class GuardProxy : DispatchProxy
     protected override object? Invoke(MethodInfo? method, object?[]? args)
     {
         if (method == null) throw new ArgumentNullException(nameof(method));
-        if (_guard.Enabled && args != null)
+        if (_guard.Enabled && args != null && _backend is IAssetService)
         {
-            if (_backend is IAssetService)
+            if (method.Name == nameof(IAssetService.Store) && args[0] is AssetBase asset)
             {
-                if (method.Name == nameof(IAssetService.Store) && args[0] is AssetBase asset)
-                {
-                    if (!_guard.AdmitAsset(RequestSource.IP, asset.Data?.LongLength ?? 0)) return string.Empty;
-                }
-                else if (method.Name == nameof(IAssetService.UpdateContent) && args.Length == 2 && args[1] is byte[] data)
-                {
-                    if (!_guard.AdmitAsset(RequestSource.IP, data.LongLength)) return false;
-                }
+                bool candidate = TransferLedger.InteractiveCandidate(asset.CreatorID, asset.Name);
+                if (!_guard.Admit(RequestSource.IP, asset.Data?.LongLength ?? 0, candidate)) return string.Empty;
             }
-            else if (_backend is IInventoryService)
+            else if (method.Name == nameof(IAssetService.UpdateContent) && args.Length == 2 && args[1] is byte[] data)
             {
-                if (method.Name == nameof(IInventoryService.AddItem) && args[0] is InventoryItemBase item)
-                {
-                    if (!_guard.AdmitInventory(RequestSource.IP, item.Owner.ToString())) return false;
-                }
-                else if (method.Name == nameof(IInventoryService.AddFolder) && args[0] is InventoryFolderBase folder)
-                {
-                    if (!_guard.AdmitInventory(RequestSource.IP, folder.Owner.ToString())) return false;
-                }
+                // UpdateContent provides no creator metadata; never grant it the reserve.
+                if (!_guard.Admit(RequestSource.IP, data.LongLength, false)) return false;
             }
         }
         try { return method.Invoke(_backend, args); }

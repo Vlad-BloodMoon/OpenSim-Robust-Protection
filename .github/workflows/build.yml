@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Test quota ledger
+      - name: Test transfer limiter
         run: dotnet run --project tests/QuotaTests.csproj -c Release
       - name: Checkout OpenSimulator reference
         uses: actions/checkout@v4
@@ -37,6 +37,6 @@ jobs:
           cp RobustProtection.ini README.md CHANGELOG.md LICENSE THIRD-PARTY-NOTICES.md dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: OpenSim-Robust-Protection-alpha
+          name: OpenSim-Robust-Protection-v0.2-alpha
           path: dist/
           retention-days: 7
