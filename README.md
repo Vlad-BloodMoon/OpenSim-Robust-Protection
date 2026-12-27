@@ -2,7 +2,7 @@
 
 Independent optional .NET 8 ROBUST protection module for OpenSimulator. Designed for open grids with externally hosted simulators: no simulator update, core patch or replacement of original DLLs required.
 
-**Status: 0.1.0-alpha — development / not production-ready.** Start in monitor-only on a disposable test ROBUST. A successful CI build is not proof of safe grid deployment.
+**Status: 0.1.0-alpha — compiled and unit-tested, not production-ready.** [First CI run and downloadable test artifact](https://github.com/Vlad-BloodMoon/OpenSim-Robust-Protection/actions/runs/52128732810). Start in monitor-only on a disposable test ROBUST. A successful CI build is not proof of safe grid deployment.
 
 ## Scope
 
@@ -77,7 +77,7 @@ If building OpenSimulator from source, run its normal runprebuild.sh then dotnet
 
 ## Validation checklist
 
-- [ ] CI builds against upstream OpenSimulator .NET 8.
+- [x] CI builds against upstream OpenSimulator .NET 8; quota-ledger tests and module compilation passed in [run #1](https://github.com/Vlad-BloodMoon/OpenSim-Robust-Protection/actions/runs/52128732810) on 2026-12-27.
 - [ ] Load both private and public connectors with normal native auth.
 - [ ] Verify ordinary assets/inventory and HG traffic, plus restoration of a large OAR and IAR with monitor-only enabled.
 - [ ] Verify thresholds and refusal behavior on an isolated test grid, including parallel uploads, restart, low disk/inodes and exemptions.
