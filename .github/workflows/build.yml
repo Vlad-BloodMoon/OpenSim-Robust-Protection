@@ -1,0 +1,42 @@
+name: Build and test (.NET 8)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Test quota ledger
+        run: dotnet run --project tests/QuotaTests.csproj -c Release
+      - name: Checkout OpenSimulator reference
+        uses: actions/checkout@v4
+        with:
+          repository: opensim/opensim
+          ref: 0ee63a6ffbbc42e5a9d82a26b400478d7ac2de3f
+          path: opensim
+          persist-credentials: false
+      - name: Build OpenSimulator references
+        working-directory: opensim
+        run: |
+          bash runprebuild.sh
+          dotnet build -c Release OpenSim.sln
+      - name: Compile external module
+        run: dotnet build src/OpenSim.Robust.Protection.csproj -c Release
+      - name: Package module and documentation
+        run: |
+          mkdir -p dist
+          cp src/bin/Release/net8.0/OpenSim.Robust.Protection.dll dist/
+          cp RobustProtection.ini README.md CHANGELOG.md LICENSE THIRD-PARTY-NOTICES.md dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenSim-Robust-Protection-alpha
+          path: dist/
+          retention-days: 7

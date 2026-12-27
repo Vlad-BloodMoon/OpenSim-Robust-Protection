@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>OpenSim.Robust.Protection</AssemblyName>
+    <RootNamespace>OpenSim.Robust.Protection</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <Version>0.1.0-alpha</Version>
+    <OpenSimBin Condition="'$(OpenSimBin)' == ''">$(MSBuildProjectDirectory)/../opensim/bin</OpenSimBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Nini"><HintPath>$(OpenSimBin)/Nini.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="log4net"><HintPath>$(OpenSimBin)/log4net.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenMetaverseTypes"><HintPath>$(OpenSimBin)/OpenMetaverseTypes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenMetaverse"><HintPath>$(OpenSimBin)/OpenMetaverse.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenSim.Framework"><HintPath>$(OpenSimBin)/OpenSim.Framework.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenSim.Framework.Console"><HintPath>$(OpenSimBin)/OpenSim.Framework.Console.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenSim.Framework.Servers.HttpServer"><HintPath>$(OpenSimBin)/OpenSim.Framework.Servers.HttpServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenSim.Server.Base"><HintPath>$(OpenSimBin)/OpenSim.Server.Base.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenSim.Server.Handlers"><HintPath>$(OpenSimBin)/OpenSim.Server.Handlers.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OpenSim.Services.Interfaces"><HintPath>$(OpenSimBin)/OpenSim.Services.Interfaces.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
