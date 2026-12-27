@@ -2,7 +2,7 @@
 
 Optional .NET 8 ROBUST module for limiting large incoming asset transfers from external simulators without modifying OpenSimulator core, closing the grid to self-hosted regions, or requiring simulator updates.
 
-**Status: 0.2.0-alpha — development / not production-ready.** Start in monitor-only on a disposable test ROBUST. A successful CI build is not proof of safe grid deployment.
+**Status: 0.2.0-alpha — compiled and automated transfer tests passed; not production-ready.** [CI build and downloadable test artifact](https://github.com/Vlad-BloodMoon/OpenSim-Robust-Protection/actions/runs/52131315114). Start in monitor-only on a disposable test ROBUST. A successful CI build is not proof of safe grid deployment.
 
 ## Goal
 
@@ -97,7 +97,7 @@ CI builds against a pinned official .NET 8 OpenSimulator source revision and pub
 
 ## Validation checklist
 
-- [ ] CI builds against official OpenSimulator .NET 8 and transfer tests pass.
+- [x] CI builds against official OpenSimulator .NET 8 and transfer tests pass ([run #2](https://github.com/Vlad-BloodMoon/OpenSim-Robust-Protection/actions/runs/52131315114), 2026-12-27).
 - [ ] Load both private and public asset connectors with normal native auth.
 - [ ] Observe a large OAR/IAR in monitor mode, then verify bulk denial on isolated test grid.
 - [ ] Upload textures and meshes from a viewer behind the same IP while bulk is blocked; verify reserve admission and inventory delivery.
